@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Khesia</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: white;
+    }.text {
+      position: absolute;
+      color: #aeefff;
+      text-shadow: 0 0 8px #aeefff, 0 0 20px #9cdfff;
+      font-size: 24px;
+      white-space: nowrap;
+      animation: floatUp 15s linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-50vh); opacity: 0; }
+    }.balloon {
+      position: absolute;
+      width: 20px;
+      height: 30px;
+      background: red;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: floatUp 12s linear infinite;
+      filter: drop-shadow(0 0 2px #ff0000);
+      user-select: none;
+    }.string {
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: #aaa;
+      top: 30px;
+      left: 9px;
+      border-radius: 1px;
+      animation: floatUp 12s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  function randomX() { return Math.floor(Math.random() * window.innerWidth); }
+  function randomDelay() { return Math.random() * 15; }
+  function createText() {
+    const div = document.createElement('div');
+    div.className = 'text';
+    div.textContent = 'Happy Birthday Khesia! ❤️';
+    div.style.left = randomX() + 'px';
+    div.style.animationDelay = randomDelay() + 's';
+    div.style.fontSize = (16 + Math.random() * 24) + 'px';
+    div.style.top = '100vh';
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 15000);
+  }
+  function createBalloon() {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.left = randomX() + 'px';
+    balloon.style.animationDelay = randomDelay() + 's';
+    balloon.style.top = '100vh';
+    document.body.appendChild(balloon);
+
+    const string = document.createElement('div');
+    string.className = 'string';
+    string.style.left = balloon.style.left;
+    string.style.animationDelay = balloon.style.animationDelay;
+    string.style.top = '100vh';
+    document.body.appendChild(string);
+
+    setTimeout(() => {
+      balloon.remove();
+      string.remove();
+    }, 12000);
+  }
+
+  setInterval(createText, 1000);
+  setInterval(createBalloon, 800);
+</script>
+
+</body>
+</html>
+```
+
